@@ -11,12 +11,11 @@ class Sample{
       data = new int;
       *data = d;
     }
-    Sample(const Sample &s){
-      data = new int;
-      *data = *(s.data);
+    Sample(const Sample &s): Sample{*(s.data)}{
       std::cout << "Constructor with ref" << std::endl;
     }
     ~Sample(){
+      delete data;
       std::cout << "Destructor called!" << std::endl;
     }
   int print(){
@@ -36,5 +35,7 @@ int main(){
 
  /* objects will be different */
  std::cout << "Print object S  - " << s.print() << std::endl;
+ std::cout << "Memory address for S - " << &s << std::endl;
  std::cout << "Print object S1 - " << s1.print() << std::endl;
+ std::cout << "Memory address for S1 - " << &s1 << std::endl;
 }
