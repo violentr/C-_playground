@@ -14,6 +14,14 @@ class Sample{
       data = new int;
       *data = d;
     }
+    Sample(const Sample &source){
+      data = source.data;
+      std::cout << "Copy constructor called "  << std::endl;
+    }
+    ~Sample(){
+      delete data;
+      std::cout << "Destructor called .. " << std::endl;
+    }
   int print(){
      return *data;
   }
@@ -24,11 +32,13 @@ class Sample{
 
 int main(){
  Sample s{100};
- Sample s1 = s; /* Shallow copy*/
+ Sample s1{s}; /* Shallow copy*/
 
  s.setData(10);
 
  /* Both objects will be the same 10 */
  std::cout << "Print object S  - " << s.print() << std::endl;
+ std::cout << "Memory address for object S  - " << &s << std::endl;
  std::cout << "Print object S1 - " << s1.print() << std::endl;
+ std::cout << "Memory address for object S1  - " << &s1 << std::endl;
 }
