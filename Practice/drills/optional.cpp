@@ -2,6 +2,7 @@
 #include <map>
 #include <optional>
 #include <string>
+#include <strstream>
 
 enum class Errors {
     NotFound,
@@ -40,13 +41,17 @@ std::optional<int> find(const std::map<std::string, int>& object,
 
 int main() {
     int i = 20;
-    std::cout << error_message(code(i)) << '\n';
+    std::ostrstream oss;
+    std::string key = "one";
+
+    oss << "Key " << "'" << key <<"'" << " was ";
+    std::cout << "Error: " << error_message(code(i)) << '\n';
 
     std::map<std::string, int> m{{"one", 1}, {"two", 2}};
 
-    if (auto result = find(m, "one"); result) {
-        std::cout << "Result: " << *result << '\n';
+    if (auto result = find(m, key); result) {
+        std::cout << oss.str() << "found " << " " << *result << std::endl;
     } else {
-        std::cout << "Key not found\n";
+        std::cout << oss.str() << "NOT found" << std::endl;
     }
 }
